@@ -178,7 +178,7 @@
       <div class="cta">
         <a class="btn primary" href="#projects" data-fr="./voir-projets" data-en="./view-projects">./voir-projets</a>
         <a class="btn ghost" href="#contact" data-fr="me contacter" data-en="contact me">me contacter</a>
-        <a class="btn ghost" href="cv-prince-houlonon.pdf" download data-fr="⤓ Télécharger mon CV" data-en="⤓ Download my CV">⤓ Télécharger mon CV</a>
+        <a class="btn ghost" href="cv-prince-houlonon.pdf" download data-fr-href="cv-prince-houlonon.pdf" data-en-href="cv-prince-houlonon-en.pdf" data-fr="⤓ Télécharger mon CV" data-en="⤓ Download my CV">⤓ Télécharger mon CV</a>
       </div>
       <div class="stats">
         <div class="stat"><div class="n">CSOA · CNSP · CBTP</div><div class="l" data-fr="Certifié SOC & Blue Team" data-en="SOC & Blue Team certified">Certifié SOC & Blue Team</div></div>
@@ -410,6 +410,7 @@
   (function(){var btn=document.getElementById('lang'),lang='fr';
     function apply(l){lang=l;document.documentElement.lang=l;
       document.querySelectorAll('[data-fr]').forEach(function(el){var v=el.getAttribute('data-'+l);if(v!==null)el.innerHTML=v;});
+      document.querySelectorAll('[data-fr-href]').forEach(function(el){var h=el.getAttribute('data-'+l+'-href');if(h!==null)el.setAttribute('href',h);});
       btn.textContent=(l==='fr')?'EN':'FR';try{localStorage.setItem('pf_lang',l);}catch(e){}}
     btn.addEventListener('click',function(){apply(lang==='fr'?'en':'fr');});
     var s;try{s=localStorage.getItem('pf_lang');}catch(e){}if(s==='en')apply('en');})();
